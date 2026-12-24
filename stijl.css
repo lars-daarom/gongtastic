@@ -1,0 +1,42 @@
+@font-face { font-family: Lilita; src: url(letters/LilitaOne-Regular.ttf); font-display: swap }
+@font-face { font-family: Nunito; src: url(letters/Nunito-ExtraBold.ttf); font-weight: 800; font-display: swap }
+:root { --kobalt: #1E37D6; --diep: #0E1A6B; --geel: #FFC93C; --ivoor: #FFF3DF; --inkt: #10123F; --edge-top-background: var(--kobalt); --edge-bottom-background: var(--diep) }
+* { box-sizing: border-box }
+html { background: var(--kobalt); -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--diep); color: var(--inkt); font: 700 18px/1.6 system-ui, sans-serif; font-weight: 400 }
+.edge-top::after, .edge-bottom::after { content: ""; position: fixed; left: 0; right: 0; pointer-events: none; height: max(5px, env(safe-area-inset-top)); z-index: 5 }
+.edge-top::after { top: 0; background: var(--edge-top-background) }
+.edge-bottom::after { bottom: 0; height: max(5px, env(safe-area-inset-bottom)); background: var(--edge-bottom-background) }
+.vak { max-width: 1080px; margin: 0 auto; padding: 0 24px }
+h1, h2, h3 { font-family: Lilita, sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance }
+a { color: var(--kobalt); text-underline-offset: 3px }
+a:focus-visible, summary:focus-visible { outline: 4px solid var(--geel); outline-offset: 4px; border-radius: 4px }
+.kop { background: var(--kobalt); color: var(--ivoor); padding-top: calc(20px + env(safe-area-inset-top)); overflow: hidden; border-bottom: 10px solid var(--geel) }
+.kop nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px }
+.kop nav img { height: 64px; display: block }
+.kop nav div { display: flex; gap: 4px }
+.kop nav div a { color: var(--ivoor); font: 800 17px Nunito, sans-serif; text-decoration: none; padding: 12px 14px; border-radius: 10px }
+.kop nav div a[aria-current] { background: var(--diep) }
+.kop h1 { font-size: clamp(42px, 7.4vw, 84px); text-shadow: 0 .06em 0 var(--diep) }
+.kop p { font: 800 20px/1.45 Nunito, sans-serif; max-width: 30em; margin: 18px 0 0 }
+.held { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 24px; padding-top: 40px }
+.held > div { padding-bottom: 64px }
+.held > img { width: 100%; max-height: 560px; object-fit: cover; object-position: top; align-self: end; margin-bottom: -60px }
+.smal { padding: 44px 0 52px }
+main { background: var(--ivoor); padding: 56px 0 72px }
+main .tekst { max-width: 720px }
+main h2 { font-size: 32px; margin: 52px 0 12px }
+main h2:first-child { margin-top: 0 }
+main p, main ul, main ol { margin: 0 0 16px }
+main li { margin-bottom: 8px }
+details { border-bottom: 2px solid #10123F2E }
+summary { font: 800 20px/1.35 Nunito, sans-serif; padding: 18px 36px 18px 0; cursor: pointer; list-style: none; position: relative }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 400 30px/1 Lilita, sans-serif; position: absolute; right: 6px; top: 16px; color: var(--kobalt) }
+details[open] summary::after { content: "\2013" }
+.knop { display: inline-block; background: var(--geel); color: var(--inkt); font: 400 23px/1 Lilita, sans-serif; text-decoration: none; padding: 17px 26px; border-radius: 14px; box-shadow: 0 5px 0 #B57F00; margin-top: 8px }
+.feiten { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px }
+.feiten h2 { margin: 0 0 8px }
+footer { background: var(--diep); color: var(--ivoor); padding: 32px 0 calc(40px + env(safe-area-inset-bottom)) }
+footer a { color: var(--ivoor); margin-right: 22px; display: inline-block; padding: 10px 0 }
+@media (max-width: 720px) { .held { grid-template-columns: 1fr; padding-top: 28px } .held > div { padding-bottom: 12px } .held > img { max-height: 380px; object-fit: cover; margin-bottom: -4px } .feiten { grid-template-columns: 1fr } .kop nav img { height: 52px } .kop nav div { margin-left: -14px } }
